@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Website pribadi Setiawan">
+
+    <title>Setiawan | Personal Website</title>
+
+
+    <!-- FONT AWESOME -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+
+    <style>
+
+        /* =========================
+           RESET
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        /* =========================
+           BODY
+        ========================= */
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px 15px;
+
+            overflow-x: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    #2563eb,
+                    transparent 35%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    #7c3aed,
+                    transparent 35%
+                ),
+
+                #020617;
+        }
+
+
+        /* =========================
+           BACKGROUND ANIMATION
+        ========================= */
+
+        .background {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            z-index: -1;
+        }
+
+
+        .bubble {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            opacity: 0.30;
+
+            animation:
+                bergerak 10s infinite alternate ease-in-out;
+        }
+
+
+        .bubble-one {
+
+            width: 280px;
+
+            height: 280px;
+
+            background: #06b6d4;
+
+            top: -100px;
+
+            left: -100px;
+        }
+
+
+        .bubble-two {
+
+            width: 320px;
+
+            height: 320px;
+
+            background: #8b5cf6;
+
+            right: -120px;
+
+            bottom: -120px;
+
+            animation-delay: 2s;
+        }
+
+
+        @keyframes bergerak {
+
+            from {
+
+                transform:
+                    translate(0, 0)
+                    scale(1);
+            }
+
+            to {
+
+                transform:
+                    translate(40px, -30px)
+                    scale(1.15);
+            }
+        }
+
+
+        /* =========================
+           CONTAINER
+        ========================= */
+
+        .container {
+
+            width: 100%;
+
+            max-width: 430px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.15);
+
+            border-radius: 30px;
+
+            backdrop-filter:
+                blur(20px);
+
+            -webkit-backdrop-filter:
+                blur(20px);
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.45);
+
+            animation:
+                muncul 0.8s ease;
+        }
+
+
+        @keyframes muncul {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(30px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =========================
+           FOTO
+        ========================= */
+
+        .foto-container {
+
+            position: relative;
+
+            width: 120px;
+
+            height: 120px;
+
+            margin:
+                0 auto 20px;
+        }
+
+
+        .foto {
+
+            display: block;
+
+            width: 120px;
+
+            height: 120px;
+
+            object-fit: cover;
+
+            object-position: center;
+
+            border-radius: 50%;
+
+            border:
+                4px solid white;
+
+            box-shadow:
+                0 8px 30px
+                rgba(0, 0, 0, 0.45);
+        }
+
+
+        /* =========================
+           STATUS ONLINE
+        ========================= */
+
+        .online {
+
+            position: absolute;
+
+            width: 18px;
+
+            height: 18px;
+
+            right: 4px;
+
+            bottom: 5px;
+
+            border-radius: 50%;
+
+            background: #22c55e;
+
+            border:
+                3px solid
+                #020617;
+        }
+
+
+        /* =========================
+           NAMA
+        ========================= */
+
+        .nama {
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+            margin-bottom: 6px;
+        }
+
+
+        /* VERIFIED */
+
+        .verified {
+
+            display: inline-flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            width: 20px;
+
+            height: 20px;
+
+            margin-left: 5px;
+
+            border-radius: 50%;
+
+            background: #3b82f6;
+
+            font-size: 11px;
+
+            vertical-align: middle;
+        }
+
+
+        .username {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            margin-bottom: 18px;
+        }
+
+
+        /* =========================
+           BIO
+        ========================= */
+
+        .bio {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =========================
+           SOCIAL BUTTON
+        ========================= */
+
+        .social {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 100%;
+
+            padding: 15px;
+
+            margin-bottom: 13px;
+
+            border-radius: 15px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 16px;
+
+            font-weight: 600;
+
+            background:
+                rgba(255, 255, 255, 0.09);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        .social:hover {
+
+            transform:
+                translateY(-4px);
+
+            background:
+                rgba(255, 255, 255, 0.18);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0, 0, 0, 0.30);
+        }
+
+
+        /* ICON */
+
+        .icon {
+
+            width: 32px;
+
+            font-size: 21px;
+
+            margin-right: 8px;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
+        .whatsapp {
+
+            background:
+                rgba(34, 197, 94, 0.15);
+
+            border:
+                1px solid
+                rgba(34, 197, 94, 0.25);
+        }
+
+
+        .whatsapp:hover {
+
+            background:
+                rgba(34, 197, 94, 0.25);
+        }
+
+
+        /* =========================
+           PEMISAH
+        ========================= */
+
+        .garis {
+
+            width: 60px;
+
+            height: 2px;
+
+            margin:
+                25px auto;
+
+            background:
+                rgba(255, 255, 255, 0.20);
+        }
+
+
+        /* =========================
+           TENTANG SAYA
+        ========================= */
+
+        .about {
+
+            padding: 20px;
+
+            margin-bottom: 20px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+        }
+
+
+        .about h2 {
+
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .about p {
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           ICON SOSIAL MEDIA BAWAH
+        ========================= */
+
+        .social-icons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 18px;
+
+            margin-top: 20px;
+        }
+
+
+        .social-icons a {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            width: 42px;
+
+            height: 42px;
+
+            color: white;
+
+            text-decoration: none;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            transition:
+                all 0.3s ease;
+        }
+
+
+        .social-icons a:hover {
+
+            transform:
+                translateY(-5px);
+
+            background:
+                rgba(255, 255, 255, 0.20);
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        .footer {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin-top: 25px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 480px) {
+
+            body {
+
+                padding:
+                    20px 12px;
+            }
+
+
+            .container {
+
+                padding:
+                    30px 20px;
+
+                border-radius:
+                    25px;
+            }
+
+
+            .nama {
+
+                font-size: 26px;
+            }
+
+
+            .bio {
+
+                font-size: 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         BACKGROUND
+    ========================= -->
+
+    <div class="background">
+
+        <div class="bubble bubble-one"></div>
+
+        <div class="bubble bubble-two"></div>
+
+    </div>
+
+
+
+    <!-- =========================
+         WEBSITE
+    ========================= -->
+
+    <main class="container">
+
+
+        <!-- =========================
+             FOTO PROFIL
+        ========================= -->
+
+        <div class="foto-container">
+
+            <img
+                src="./foto.jpg."
+                alt="Foto Setiawan"
+                class="foto"
+            >
+
+            <span class="online"></span>
+
+        </div>
+
+
+
+        <!-- =========================
+             NAMA
+        ========================= -->
+
+        <h1 class="nama">
+
+            Setiawan
+
+            <span class="verified">
+
+                <i class="fa-solid fa-check"></i>
+
+            </span>
+
+        </h1>
+
+
+        <p class="username">
+
+            @setiawan
+
+        </p>
+
+
+
+        <!-- =========================
+             BIO
+        ========================= -->
+
+        <p class="bio">
+
+            Networking • Technology • Digital
+
+            <br>
+
+            Pelajar/Mahasiswa
+
+        </p>
+
+
+
+        <!-- =========================
+             WHATSAPP
+        ========================= -->
+
+        <!-- GANTI NOMOR WHATSAPP DI SINI -->
+
+        <a
+            href="https://wa.me/6285188284577"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social whatsapp"
+        >
+
+            <i class="fa-brands fa-whatsapp icon"></i>
+
+            whatsapp
+
+        </a>
+
+
+
+        <!-- =========================
+             FACEBOOK
+        ========================= -->
+
+        <a
+            href="https://www.facebook.com/Ywn S"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social"
+        >
+
+            <i class="fa-brands fa-facebook-f icon"></i>
+
+            Ywn S
+
+        </a>
+
+
+
+        <!-- =========================
+             INSTAGRAM
+        ========================= -->
+
+        <a
+            href="https://www.instagram.com/sywn_26/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social"
+        >
+
+            <i class="fa-brands fa-instagram icon"></i>
+
+            @sywn_26
+
+        </a>
+
+
+
+        <!-- =========================
+             TIKTOK
+        ========================= -->
+
+        <a
+            href="https://www.tiktok.com/ yawan kev"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social"
+        >
+
+            <i class="fa-brands fa-tiktok icon"></i>
+
+            yawan kev
+
+        </a>
+
+
+
+        <!-- =========================
+             PEMISAH
+        ========================= -->
+
+        <div class="garis"></div>
+
+
+
+        <!-- =========================
+             TENTANG SAYA
+        ========================= -->
+
+        <section class="about">
+
+            <h2>
+                Tentang Saya
+            </h2>
+
+            <p>
+
+                Saya adalah seseorang yang tertarik
+                pada teknologi, jaringan komputer
+                dan dunia digital.
+
+                <br><br>
+
+                Terima kasih sudah berkunjung
+                ke website pribadi saya.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =========================
+             ICON SOSIAL MEDIA
+        ========================= -->
+
+        <div class="social-icons">
+
+
+            <!-- FACEBOOK -->
+
+            <a
+                href="https://www.facebook.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+            >
+
+                <i class="fa-brands fa-facebook-f"></i>
+
+            </a>
+
+
+            <!-- INSTAGRAM -->
+
+            <a
+                href="https://www.instagram.com/sywn_26/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+            >
+
+                <i class="fa-brands fa-instagram"></i>
+
+            </a>
+
+
+            <!-- TIKTOK -->
+
+            <a
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+            >
+
+                <i class="fa-brands fa-tiktok"></i>
+
+            </a>
+
+
+        </div>
+
+
+
+        <!-- =========================
+             FOOTER
+        ========================= -->
+
+        <div class="footer">
+
+            © 2026 Setiawan
+
+            <br>
+
+            Personal Website
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>
